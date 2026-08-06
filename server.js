@@ -223,10 +223,10 @@ app.get('/results', (req, res) => {
           <div class="stat-box"><div class="stat-number">${oscuras}</div><div class="stat-label">Remeras oscuras</div></div>
           <div class="stat-box"><div class="stat-number">${avgBrightness}</div><div class="stat-label">Brillo promedio</div></div>
         </div>
-        <table><thead><tr><th>Alias</th><th>Fecha</th><th>Hora</th><th>Resultado</th><th>Brillo</th><th>Navegador</th><th>IP</th></tr></thead><tbody>`;
+        <table><thead><tr><th>Alias</th><th>Fecha</th><th>Hora</th><th>Resultado</th><th>Brillo</th></tr></thead><tbody>`;
 
         results.reverse().forEach(r => {
-          html += `<tr><td>${r.alias}</td><td>${r.fecha}</td><td>${r.hora}</td><td><span class="badge ${r.resultado}">${r.resultado}</span></td><td>${r.brightness}</td><td>${r.navegador}</td><td>${r.ip}</td></tr>`;
+          html += `<tr><td>${r.alias}</td><td>${r.fecha}</td><td>${r.hora}</td><td><span class="badge ${r.resultado}">${r.resultado}</span></td><td>${r.brightness}</td></tr>`;
         });
 
         html += `</tbody></table>`;
