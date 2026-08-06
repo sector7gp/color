@@ -48,7 +48,7 @@ async function openCamera() {
     showError('');
     stream = await navigator.mediaDevices.getUserMedia({
       video: {
-        facingMode: 'environment',
+        facingMode: 'user',
         width: { ideal: 1280 },
         height: { ideal: 720 }
       }
