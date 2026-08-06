@@ -9,7 +9,45 @@ npm install
 npm start
 ```
 
-Accede a `http://localhost:3000`
+Accede a `http://localhost:3011`
+
+## PM2 (Producción)
+
+Instalar PM2 globalmente:
+```bash
+npm install -g pm2
+```
+
+Iniciar como servicio:
+```bash
+pm2 start server.js --name "color-detector"
+```
+
+Guardar la configuración para que inicie con el sistema:
+```bash
+pm2 startup
+pm2 save
+```
+
+Ver logs:
+```bash
+pm2 logs color-detector
+```
+
+Monitorear:
+```bash
+pm2 monit
+```
+
+Detener:
+```bash
+pm2 stop color-detector
+```
+
+Reiniciar:
+```bash
+pm2 restart color-detector
+```
 
 ## Cómo funciona
 
