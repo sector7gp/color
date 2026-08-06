@@ -91,13 +91,14 @@ app.post('/api/analyze', async (req, res) => {
     // Analizar brillo
     const analysis = await analyzeImageBrightness(imageBuffer);
 
-    // Crear resultado
+    // Crear resultado (zona horaria GTM-3)
     const now = new Date();
+    const gmt3 = new Date(now.getTime() - (3 * 60 * 60 * 1000));
     const result = {
       id: Date.now(),
       alias,
-      fecha: now.toISOString().split('T')[0],
-      hora: now.toTimeString().split(' ')[0],
+      fecha: gmt3.toISOString().split('T')[0],
+      hora: gmt3.toTimeString().split(' ')[0],
       resultado: analysis.result,
       brightness: analysis.brightness,
       navegador: detectBrowser(req.headers['user-agent']),
